@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Nova Solar — Clean Energy Investment Platform</title>
+    <meta name="description" content="Nova Solar clean energy investment platform with VIP packages, Mobile Money wallet recharge, withdrawals, and code redemption." />
+    <meta property="og:title" content="Nova Solar" />
+    <meta property="og:description" content="Clean Energy. Better Tomorrow. Invest in solar VIP packages and manage your wallet." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b6623" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app-container">
+      <!-- Boot Loader -->
+      <div id="boot-screen" class="boot-screen">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </div>
+        <div class="spinner" aria-label="Loading"></div>
+        <p style="font-size: 0.88rem; color: var(--text-muted);">Loading Nova Solar...</p>
+      </div>
+
+      <!-- Authentication Screens -->
+      <section id="auth-section" class="auth-wrapper hidden">
+        <!-- Login Screen -->
+        <div id="login-screen" class="auth-card">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">Nova Solar</div>
+              <div class="brand-tagline">Clean Energy. Better Tomorrow.</div>
+            </div>
+          </div>
+
+          <h1 class="auth-title">Welcome Back</h1>
+          <p class="auth-subtitle">Sign in with your email and password.</p>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address</label>
+              <input id="login-email" name="email" class="form-input" type="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input id="login-password" name="password" class="form-input" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+            </div>
+            <button id="login-submit-btn" type="submit" class="btn btn-primary btn-full">Login</button>
+          </form>
+
+          <div class="auth-switch">
+            Don't have an account?
+            <button id="go-to-register-btn" type="button" class="auth-switch-btn">Create Account</button>
+          </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div id="register-screen" class="auth-card hidden">
+          <div class="brand-lockup">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">Nova Solar</div>
+              <div class="brand-tagline">Clean Energy. Better Tomorrow.</div>
+            </div>
+          </div>
+
+          <h1 class="auth-title">Create Account</h1>
+          <p class="auth-subtitle">Join Nova Solar clean energy investments today.</p>
+
+          <form id="register-form">
+            <div class="form-group">
+              <label class="form-label" for="reg-fullname">Full Name</label>
+              <input id="reg-fullname" class="form-input" type="text" placeholder="Enter your full name" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone Number</label>
+              <input id="reg-phone" name="phone" class="form-input" type="tel" inputmode="tel" placeholder="e.g. 0551234567" required autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address</label>
+              <input id="reg-email" name="email" class="form-input" type="email" placeholder="you@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password</label>
+              <input id="reg-password" class="form-input" type="password" placeholder="Minimum 6 characters" required minlength="6" autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-confirm">Confirm Password</label>
+              <input id="reg-confirm" class="form-input" type="password" placeholder="Re-enter your password" required minlength="6" autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-invite-code">Invitation Code (Optional)</label>
+              <input id="reg-invite-code" name="invite_code" class="form-input tabular-nums" type="text" placeholder="Enter referral code if invited" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-captcha-input">Verification Code</label>
+              <div class="captcha-row">
+                <input
+                  id="reg-captcha-input"
+                  class="form-input captcha-input tabular-nums"
+                  type="text"
+                  maxlength="5"
+                  placeholder="Enter code"
+                  required
+                  autocomplete="off"
+                />
+                <div class="captcha-box">
+                  <canvas id="reg-captcha-canvas" class="captcha-canvas" width="122" height="46" title="Click to refresh code" aria-label="Captcha verification code"></canvas>
+                  <button id="reg-captcha-refresh" type="button" class="captcha-refresh-btn" aria-label="Refresh verification code" title="Refresh verification code">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                      <path d="M3 3v5h5"></path>
+                      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                      <path d="M16 16h5v5"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <button id="register-submit-btn" type="submit" class="btn btn-primary btn-full">Create Account</button>
+          </form>
+
+          <div class="auth-switch">
+            Already have an account?
+            <button id="go-to-login-btn" type="button" class="auth-switch-btn">Login</button>
+          </div>
+        </div>
+
+        <!-- Verification Code Screen -->
+        <div id="confirm-screen" class="auth-card hidden" style="text-align: center;">
+          <div class="alert-icon info" style="width: 60px; height: 60px; margin-bottom: 16px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h1 class="auth-title">Enter Verification Code</h1>
+          <p class="auth-subtitle" style="margin-bottom: 10px;">
+            We sent a verification code to:
+          </p>
+          <p id="confirm-email-display" style="font-weight: 700; color: var(--primary); margin-bottom: 18px; word-break: break-all;"></p>
+
+          <form id="verify-code-form" style="text-align: left; margin-bottom: 14px;">
+            <div class="form-group">
+              <label class="form-label" for="verify-code-input">Verification Code</label>
+              <input
+                id="verify-code-input"
+                class="form-input tabular-nums"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]{6,8}"
+                maxlength="8"
+                placeholder="Enter verification code"
+                required
+                autocomplete="one-time-code"
+                style="text-align: center; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.28em;"
+              />
+            </div>
+            <button id="verify-code-submit-btn" type="submit" class="btn btn-primary btn-full">Verify &amp; Activate Account</button>
+          </form>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button id="resend-confirm-btn" type="button" class="btn btn-outline btn-full">Resend Verification Code</button>
+            <button id="confirm-back-login-btn" type="button" class="auth-switch-btn" style="padding: 8px;">Back to Login</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Application -->
+      <div id="main-app" class="main-app hidden">
+        <!-- Top Sticky Header -->
+        <header class="top-bar">
+          <div class="top-bar-brand">
+            <div class="top-bar-logo" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+              </svg>
+            </div>
+            <span>Nova Solar</span>
+          </div>
+          <button id="header-balance-btn" type="button" class="top-bar-balance tabular-nums" aria-label="View Wallet Balance">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+              <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+            </svg>
+            <span id="header-balance-text">0.00 GHS</span>
+          </button>
+        </header>
+
+        <!-- Home Tab -->
+        <main id="tab-home" class="tab-content">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <p class="hero-greeting" id="home-greeting">Welcome back</p>
+              <h1 class="hero-title">Clean Energy. Better Tomorrow.</h1>
+              <p class="hero-desc">
+                Power communities with clean solar infrastructure and earn consistent daily returns across 7 VIP solar packages.
+              </p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn-accent" data-nav-tab="products">Explore VIP Packages</button>
+                <button type="button" class="btn wallet-btn-withdraw" data-open-overlay="recharge">Recharge Wallet</button>
+              </div>
+            </div>
+            <div class="hero-art">
+              <img
+                src="./assets/hero-solar.png"
+                alt="Solar technicians installing photovoltaic solar panels"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Quick Menu</h2>
+          </div>
+
+          <div class="quick-menu-grid">
+            <button type="button" class="quick-card" data-nav-tab="products">
+              <div class="quick-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <div class="quick-card-title">VIP Packages</div>
+                <div class="quick-card-desc">7 solar plans · Daily returns</div>
+              </div>
+            </button>
+
+            <button type="button" class="quick-card" data-nav-tab="wallet">
+              <div class="quick-icon accent">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="quick-card-title">Wallet</div>
+                <div class="quick-card-desc">MoMo recharge &amp; withdraw</div>
+              </div>
+            </button>
+
+            <button type="button" class="quick-card" data-open-overlay="redeem">
+              <div class="quick-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 12v10H4V12"></path>
+                  <path d="M2 7h20v5H2z"></path>
+                  <path d="M12 22V7"></path>
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="quick-card-title">Redeem Code</div>
+                <div class="quick-card-desc">Claim bonus credits</div>
+              </div>
+            </button>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Account Summary</h2>
+            <button type="button" class="section-link" data-nav-tab="products">My Products</button>
+          </div>
+
+          <div class="home-summary-card">
+            <div class="summary-metrics">
+              <div>
+                <div class="metric-label">Available Balance</div>
+                <div id="home-balance" class="metric-value tabular-nums">0.00 GHS</div>
+              </div>
+              <div>
+                <div class="metric-label">Total Recharge</div>
+                <div id="home-total-recharge" class="metric-value tabular-nums">0.00 GHS</div>
+              </div>
+            </div>
+            <div class="summary-metrics home-summary-divider">
+              <div>
+                <div class="metric-label">Active Products</div>
+                <div id="home-active-count" class="metric-value tabular-nums">0 Active</div>
+              </div>
+              <div>
+                <div class="metric-label">Daily Income · Credited at 12:00 AM</div>
+                <div id="home-today-income" class="metric-value tabular-nums">0.00 GHS</div>
+              </div>
+            </div>
+          </div>
+
+          <a
+            id="home-telegram-fab"
+            class="home-telegram-fab"
+            href="https://t.me/+IiFH_XRyesFjNTY8"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Join Nova Solar Telegram group"
+            title="Join our Telegram group"
+          >
+            <span class="home-telegram-circle" aria-hidden="true">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.94 3.45a1.25 1.25 0 0 0-1.3-.18L2.76 10.42a1.25 1.25 0 0 0 .06 2.34l4.53 1.51 1.76 5.44a1.15 1.15 0 0 0 1.93.44l2.54-2.54 4.69 3.46a1.25 1.25 0 0 0 1.96-.75l2.55-15.48a1.25 1.25 0 0 0-.84-1.39Zm-4.3 4.35-6.98 6.29a.75.75 0 0 0-.23.43l-.34 2.35-.94-2.9 8.11-5.13c.35-.22.69.18.38.46Z"/>
+              </svg>
+            </span>
+            <span class="home-telegram-label">Join Group</span>
+          </a>
+        </main>
+
+        <!-- Products Tab -->
+        <section id="tab-products" class="tab-content hidden">
+          <div class="section-header" style="margin-bottom: 12px;">
+            <div>
+              <h1 class="page-title" style="margin-bottom: 2px;">My Purchased Products</h1>
+              <p class="page-subtitle">Active solar plans credit your daily income automatically at 12:00 midnight.</p>
+            </div>
+            <span id="purchased-products-count" class="tabular-nums" style="font-size: 0.84rem; font-weight: 700; color: var(--primary); white-space: nowrap;">0 Active</span>
+          </div>
+
+          <div id="purchased-products-list"></div>
+
+          <div class="page-intro" style="margin-top: 6px;">
+            <h2 class="page-title" style="font-size: 1.2rem;">Available VIP Packages</h2>
+            <p class="page-subtitle">Select an investment tier to start earning daily clean energy yields.</p>
+          </div>
+          <div id="vip-packages-list" class="vip-grid"></div>
+        </section>
+
+        <!-- Wallet Tab -->
+        <section id="tab-wallet" class="tab-content hidden">
+          <div class="wallet-hero">
+            <div class="wallet-label">Available Balance</div>
+            <div id="wallet-balance" class="wallet-balance tabular-nums">0.00 GHS</div>
+            <div class="wallet-actions">
+              <button type="button" class="btn wallet-btn-recharge" data-open-overlay="recharge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14"></path><path d="M5 12h14"></path>
+                </svg>
+                Recharge
+              </button>
+              <button type="button" class="btn wallet-btn-withdraw" data-open-overlay="withdraw">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path>
+                </svg>
+                Withdraw
+              </button>
+            </div>
+          </div>
+
+          <div class="wallet-stats-card">
+            <div>
+              <div class="metric-label">Total Recharge</div>
+              <div id="wallet-total-recharge" class="metric-value tabular-nums">0.00 GHS</div>
+            </div>
+            <button type="button" class="btn btn-outline" style="min-height: 40px; padding: 8px 14px; font-size: 0.84rem;" data-open-overlay="redeem">
+              Redeem Code
+            </button>
+          </div>
+
+          <div class="tx-list-card">
+            <div class="tx-list-header">
+              <h2 class="section-title">Transaction History</h2>
+              <button id="refresh-wallet-btn" type="button" class="section-link">Refresh</button>
+            </div>
+            <div id="transactions-list">
+              <div class="tx-empty">Loading transactions...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Profile Tab -->
+        <section id="tab-profile" class="tab-content hidden">
+          <div class="profile-card">
+            <div id="profile-avatar" class="profile-avatar">NS</div>
+            <div class="profile-info">
+              <div class="profile-name-row">
+                <div id="profile-fullname" class="profile-name">-</div>
+                <div id="profile-vip-status" class="profile-vip-status tabular-nums">
+                  <svg class="profile-vip-crown" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2.5 7.5L6.8 12.2L12 5L17.2 12.2L21.5 7.5L19.5 18.5H4.5L2.5 7.5Z" fill="#facc15" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M4.5 20.5H19.5" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="12" cy="4.2" r="1.2" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+                    <circle cx="2.5" cy="6.8" r="1.1" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+                    <circle cx="21.5" cy="6.8" r="1.1" fill="#f59e0b" stroke="#b45309" stroke-width="0.8"/>
+                  </svg>
+                  <span id="profile-vip-label">VIP 0</span>
+                </div>
+              </div>
+              <div id="profile-phone" class="profile-phone tabular-nums">-</div>
+            </div>
+          </div>
+
+          <div class="menu-list">
+            <button type="button" class="menu-row" data-nav-tab="products">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">My Purchased Products</div>
+                  <div id="profile-products-sub" class="menu-row-sub">View active plans &amp; midnight reset</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="menu-row" data-open-overlay="invite">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">Invite and Earn</div>
+                  <div class="menu-row-sub">View team members · B 10% · C 2% · D 1%</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="menu-row" data-open-overlay="redeem">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 12v10H4V12"></path><path d="M2 7h20v5H2z"></path><path d="M12 22V7"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">Redeem Code</div>
+                  <div class="menu-row-sub">Enter a promotional bonus code</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+
+            <button type="button" id="contact-us-btn" class="menu-row">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">Contact Us</div>
+                  <div class="menu-row-sub">Get help with deposits or packages</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+
+            <a href="https://t.me/+IiFH_XRyesFjNTY8" target="_blank" rel="noopener noreferrer" class="menu-row" style="text-decoration: none;">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m22 2-7 20-4-9-9-4Z"></path>
+                    <path d="M22 2 11 13"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">Join Our Telegram group</div>
+                  <div class="menu-row-sub" style="color: var(--primary); text-decoration: underline;">https://t.me/+IiFH_XRyesFjNTY8</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </a>
+
+            <button type="button" id="admin-promos-menu-btn" class="menu-row hidden" data-open-overlay="admin-promos">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v4"></path><path d="M12 18v4"></path><path d="M4.93 4.93l2.83 2.83"></path><path d="M16.24 16.24l2.83 2.83"></path><path d="M2 12h4"></path><path d="M18 12h4"></path><path d="M4.93 19.07l2.83-2.83"></path><path d="M16.24 7.76l2.83-2.83"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">Promo Code Generator</div>
+                  <div class="menu-row-sub">Admin · Create &amp; manage bonus codes</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+
+            <button type="button" id="admin-deposits-menu-btn" class="menu-row hidden" data-open-overlay="admin-deposits">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">Deposit Approvals</div>
+                  <div id="admin-deposits-menu-sub" class="menu-row-sub">Admin · Verify MoMo deposits</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+
+            <button type="button" id="logout-btn" class="menu-row danger">
+              <div class="menu-row-left">
+                <div class="menu-row-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                  </svg>
+                </div>
+                <div>
+                  <div class="menu-row-title">Log Out</div>
+                  <div class="menu-row-sub">Sign out of your Nova Solar account</div>
+                </div>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--danger);">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="bottom-nav" aria-label="Main Navigation">
+          <div class="bottom-nav-inner">
+            <button type="button" class="nav-tab active" data-tab="home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>Home</span>
+            </button>
+
+            <button type="button" class="nav-tab" data-tab="products">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              <span>Products</span>
+            </button>
+
+            <button type="button" class="nav-tab" data-tab="wallet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+              </svg>
+              <span>Wallet</span>
+            </button>
+
+            <button type="button" class="nav-tab" data-tab="profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>Profile</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Full-Screen Overlay: Recharge -->
+      <div id="overlay-recharge" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="recharge-title">
+        <div class="overlay-container">
+          <header class="overlay-header">
+            <button type="button" class="overlay-back-btn" data-close-overlay="recharge" aria-label="Back">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h1 id="recharge-title" class="overlay-title">Recharge Wallet</h1>
+            <div class="overlay-spacer"></div>
+          </header>
+
+          <div class="overlay-body">
+            <div class="warning-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Minimum deposit is 100 GHS</span>
+            </div>
+
+            <div class="momo-box">
+              <div class="momo-heading">Mobile Money (MoMo) Payment Details</div>
+              <div class="momo-row">
+                <div>
+                  <div class="momo-label">Account Name</div>
+                  <div class="momo-value">Linus Anakwah Boafo</div>
+                </div>
+              </div>
+              <div class="momo-row">
+                <div>
+                  <div class="momo-label">Mobile Number</div>
+                  <div class="momo-value tabular-nums">0203885401</div>
+                </div>
+                <button id="copy-momo-btn" type="button" class="copy-btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span id="copy-momo-label">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="overlay-card">
+              <form id="recharge-form">
+                <div class="form-group">
+                  <label class="form-label" for="recharge-amount">Amount Sent (GHS)</label>
+                  <input id="recharge-amount" class="form-input tabular-nums" type="number" step="0.01" min="100" placeholder="Minimum 100 GHS" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recharge-sender-phone">Your MoMo Number Used</label>
+                  <input id="recharge-sender-phone" class="form-input tabular-nums" type="tel" placeholder="e.g. 0551234567" autocomplete="tel" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="recharge-txid">MoMo Transaction ID</label>
+                  <input id="recharge-txid" class="form-input" type="text" placeholder="Enter your MoMo Transaction ID" required />
+                </div>
+                <p style="font-size: 0.78rem; color: var(--text-muted); margin: -4px 0 14px;">
+                  Your wallet will be credited as soon as your MoMo receipt is verified.
+                </p>
+                <button id="recharge-submit-btn" type="submit" class="btn btn-primary btn-full">Submit Deposit for Verification</button>
+              </form>
+            </div>
+
+            <div id="user-deposits-card" class="overlay-card hidden" style="margin-top: 14px;">
+              <h2 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 10px;">Your Deposit Requests</h2>
+              <div id="user-deposits-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen Overlay: Withdraw -->
+      <div id="overlay-withdraw" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="withdraw-title">
+        <div class="overlay-container">
+          <header class="overlay-header">
+            <button type="button" class="overlay-back-btn" data-close-overlay="withdraw" aria-label="Back">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h1 id="withdraw-title" class="overlay-title">Withdraw Funds</h1>
+            <div class="overlay-spacer"></div>
+          </header>
+
+          <div class="overlay-body">
+            <div class="overlay-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border);">
+                <div>
+                  <div class="metric-label">Available Balance</div>
+                  <div id="withdraw-available-balance" class="metric-value tabular-nums">0.00 GHS</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="metric-label">Minimum</div>
+                  <div style="font-weight: 700; color: var(--text);" class="tabular-nums">20.00 GHS</div>
+                </div>
+              </div>
+              <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 12px; font-size: 0.82rem;">
+                <div>
+                  <span style="color: var(--text-muted);">Withdrawal Fee:</span>
+                  <strong style="color: var(--text);">10%</strong>
+                </div>
+                <div>
+                  <span style="color: var(--text-muted);">Daily Limit:</span>
+                  <strong id="withdraw-daily-usage" class="tabular-nums" style="color: var(--primary);">0 / 2 today</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="overlay-card">
+              <form id="withdraw-form">
+                <div class="form-group">
+                  <label class="form-label" for="withdraw-amount">Withdrawal Amount (GHS)</label>
+                  <input id="withdraw-amount" class="form-input tabular-nums" type="number" step="0.01" min="20" placeholder="Minimum 20 GHS" required />
+                </div>
+
+                <div id="withdraw-fee-summary" style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 16px; font-size: 0.84rem;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: var(--text-muted);">Withdrawal Amount</span>
+                    <strong id="withdraw-gross-display" class="tabular-nums">0.00 GHS</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <span style="color: var(--text-muted);">Withdrawal Fee (10%)</span>
+                    <strong id="withdraw-fee-display" class="tabular-nums" style="color: var(--danger);">-0.00 GHS</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; padding-top: 6px; border-top: 1px solid var(--border);">
+                    <span style="font-weight: 600;">Net Payout</span>
+                    <strong id="withdraw-net-display" class="tabular-nums" style="color: var(--primary);">0.00 GHS</strong>
+                  </div>
+                </div>
+
+                <p id="withdraw-limit-note" class="hidden" style="font-size: 0.82rem; font-weight: 600; color: var(--danger); margin-bottom: 12px;">
+                  Daily withdrawal limit reached (2 / 2 today). Please try again tomorrow.
+                </p>
+
+                <button id="withdraw-submit-btn" type="submit" class="btn btn-primary btn-full">Confirm Withdrawal</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen Overlay: Redeem Code -->
+      <div id="overlay-redeem" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="redeem-title">
+        <div class="overlay-container">
+          <header class="overlay-header">
+            <button type="button" class="overlay-back-btn" data-close-overlay="redeem" aria-label="Back">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h1 id="redeem-title" class="overlay-title">Redeem Code</h1>
+            <div class="overlay-spacer"></div>
+          </header>
+
+          <div class="overlay-body">
+            <div class="overlay-card">
+              <h2 style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">Have a Bonus Code?</h2>
+              <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 18px;">
+                Enter your Nova Solar gift or promotional code below to credit your wallet balance instantly. Each promo code can only be claimed once per account.
+              </p>
+              <form id="redeem-form">
+                <div class="form-group">
+                  <label class="form-label" for="redeem-code-input">Promo Code</label>
+                  <input id="redeem-code-input" class="form-input" type="text" placeholder="Enter code (e.g. WELCOME10)" required autocomplete="off" />
+                </div>
+                <button id="redeem-submit-btn" type="submit" class="btn btn-primary btn-full">Redeem Now</button>
+              </form>
+            </div>
+
+            <div id="redeem-claimed-card" class="overlay-card hidden" style="margin-top: 14px;">
+              <h3 style="font-size: 0.94rem; font-weight: 700; margin-bottom: 10px;">Claimed Promo Codes</h3>
+              <div id="redeem-claimed-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen Overlay: Admin Promo Code Generator -->
+      <div id="overlay-admin-promos" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="admin-promos-title">
+        <div class="overlay-container">
+          <header class="overlay-header">
+            <button type="button" class="overlay-back-btn" data-close-overlay="admin-promos" aria-label="Back">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h1 id="admin-promos-title" class="overlay-title">Promo Code Generator</h1>
+            <div class="overlay-spacer"></div>
+          </header>
+
+          <div class="overlay-body">
+            <div id="admin-sql-setup-card" class="warning-box hidden" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700;">One-Time Supabase Setup Required</div>
+              <div style="font-weight: 500; font-size: 0.82rem;">
+                Run this SQL once in your Supabase Dashboard SQL Editor to create the promo codes table, per-user single-claim lock, and secure redemption function.
+              </div>
+              <pre id="admin-sql-preview" class="sql-preview"></pre>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="copy-promo-sql-btn" class="btn btn-primary" style="min-height: 40px; padding: 8px 14px; font-size: 0.84rem;">Copy SQL Setup</button>
+                <button type="button" id="retry-admin-promos-btn" class="btn btn-outline" style="min-height: 40px; padding: 8px 14px; font-size: 0.84rem;">I Ran It — Refresh</button>
+              </div>
+            </div>
+
+            <div class="overlay-card">
+              <h2 style="font-size: 1rem; font-weight: 700; margin-bottom: 6px;">Create New Promo Code</h2>
+              <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px;">
+                Create a fixed bonus (e.g. 50.00 GHS) or a decimal range (e.g. 1.00 to 2.50 GHS, decimals inclusive). Every user can claim each code at most once.
+              </p>
+              <form id="admin-promo-form">
+                <div class="form-group">
+                  <label class="form-label" for="admin-promo-mode-select">Reward Type</label>
+                  <select id="admin-promo-mode-select" class="form-input">
+                    <option value="fixed">Fixed Amount (e.g. 50.00 GHS)</option>
+                    <option value="range">Decimal Range (e.g. 1.00 – 2.50 GHS)</option>
+                  </select>
+                </div>
+
+                <div id="admin-fixed-amount-group" class="form-group">
+                  <label class="form-label" for="admin-promo-amount-input">Reward Amount (GHS)</label>
+                  <input id="admin-promo-amount-input" class="form-input tabular-nums" type="number" min="0.01" step="0.01" value="50" required />
+                </div>
+
+                <div id="admin-range-amount-group" class="hidden" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="admin-promo-min-input">Min (GHS)</label>
+                    <input id="admin-promo-min-input" class="form-input tabular-nums" type="number" min="0.01" step="0.01" value="1.00" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="admin-promo-max-input">Max (GHS)</label>
+                    <input id="admin-promo-max-input" class="form-input tabular-nums" type="number" min="0.01" step="0.01" value="2.50" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="admin-promo-code-input">Promo Code (or Prefix for Batch)</label>
+                  <div style="display: flex; gap: 8px;">
+                    <input id="admin-promo-code-input" class="form-input" type="text" placeholder="e.g. SOLAR50" required autocomplete="off" style="text-transform: uppercase;" />
+                    <button type="button" id="admin-generate-code-btn" class="btn btn-outline" style="min-height: 48px; padding: 0 14px; flex-shrink: 0;">Random</button>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                  <div class="form-group">
+                    <label class="form-label" for="admin-promo-max-uses-input">Max Claims / Code</label>
+                    <input id="admin-promo-max-uses-input" class="form-input tabular-nums" type="number" min="0" step="1" value="1" placeholder="1 (0 = unlimited)" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="admin-promo-batch-input">How Many Codes</label>
+                    <input id="admin-promo-batch-input" class="form-input tabular-nums" type="number" min="1" max="50" step="1" value="1" />
+                  </div>
+                </div>
+
+                <p id="admin-range-hint" class="hidden" style="font-size: 0.78rem; color: var(--text-muted); margin-top: -6px; margin-bottom: 14px;">
+                  With 1 code, each claimant wins a random decimal from Min to Max inclusive. With 2+ codes, each generated code receives its own random decimal in that range.
+                </p>
+
+                <div class="form-group">
+                  <label class="form-label" for="admin-promo-expires-input">Expiry Date (Optional)</label>
+                  <input id="admin-promo-expires-input" class="form-input" type="datetime-local" />
+                </div>
+
+                <button id="admin-promo-submit-btn" type="submit" class="btn btn-primary btn-full">Create Promo Code</button>
+              </form>
+            </div>
+
+            <div class="overlay-card">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                <h2 style="font-size: 0.96rem; font-weight: 700;">Generated Codes</h2>
+                <button type="button" id="refresh-admin-promos-btn" class="copy-btn" style="min-height: 32px; padding: 4px 10px;">Refresh</button>
+              </div>
+              <div id="admin-promo-list">
+                <div class="tx-empty">Loading promo codes...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen Overlay: Admin Deposit Approvals -->
+      <div id="overlay-admin-deposits" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="admin-deposits-title">
+        <div class="overlay-container">
+          <header class="overlay-header">
+            <button type="button" class="overlay-back-btn" data-close-overlay="admin-deposits" aria-label="Back">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h1 id="admin-deposits-title" class="overlay-title">Deposit Approvals</h1>
+            <div class="overlay-spacer"></div>
+          </header>
+
+          <div class="overlay-body">
+            <div id="admin-deposit-sql-card" class="warning-box hidden" style="flex-direction: column; align-items: stretch;">
+              <div style="font-weight: 700;">One-Time Supabase Deposit Setup Required</div>
+              <div style="font-weight: 500; font-size: 0.82rem;">
+                Run this SQL once in your Supabase SQL Editor to enable pending deposit requests, unique Transaction ID locking, and admin approval.
+              </div>
+              <pre id="admin-deposit-sql-preview" class="sql-preview"></pre>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" id="copy-deposit-sql-btn" class="btn btn-primary" style="min-height: 40px; padding: 8px 14px; font-size: 0.84rem;">Copy SQL Setup</button>
+                <button type="button" id="retry-admin-deposits-btn" class="btn btn-outline" style="min-height: 40px; padding: 8px 14px; font-size: 0.84rem;">I Ran It — Refresh</button>
+              </div>
+            </div>
+
+            <div class="admin-filter-tabs" role="tablist" aria-label="Deposit Status Filter">
+              <button type="button" class="admin-filter-btn active" data-deposit-filter="pending">Pending</button>
+              <button type="button" class="admin-filter-btn" data-deposit-filter="approved">Approved</button>
+              <button type="button" class="admin-filter-btn" data-deposit-filter="rejected">Rejected</button>
+            </div>
+
+            <div id="admin-deposit-list">
+              <div class="tx-empty">Loading deposit requests...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen Overlay: Contact Us -->
+      <div id="overlay-contact" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+        <div class="overlay-container">
+          <header class="overlay-header">
+            <button type="button" class="overlay-back-btn" data-close-overlay="contact" aria-label="Back">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h1 id="contact-title" class="overlay-title">Contact Us</h1>
+            <div class="overlay-spacer"></div>
+          </header>
+
+          <div class="overlay-body">
+            <div class="momo-box">
+              <div class="momo-heading">Nova Solar Support Desk</div>
+              <div class="momo-row">
+                <div>
+                  <div class="momo-label">Customer Service Telegram</div>
+                  <a href="https://t.me/novasolar02" target="_blank" rel="noopener noreferrer" class="momo-value" style="display: inline-flex; align-items: center; gap: 6px; color: var(--primary); text-decoration: none; margin-top: 2px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m22 2-7 20-4-9-9-4Z"></path>
+                      <path d="M22 2 11 13"></path>
+                    </svg>
+                    <span style="text-decoration: underline;">@novasolar02</span>
+                  </a>
+                </div>
+                <button type="button" id="copy-support-btn" class="copy-btn">Copy</button>
+              </div>
+              <div class="momo-row">
+                <div>
+                  <div class="momo-label">Operating Hours</div>
+                  <div class="momo-value">Monday – Sunday, 8:00 AM – 8:00 PM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Screen Overlay: Invite and Earn -->
+      <div id="overlay-invite" class="overlay-screen hidden" role="dialog" aria-modal="true" aria-labelledby="invite-title">
+        <div class="overlay-container">
+          <header class="overlay-header">
+            <button type="button" class="overlay-back-btn" data-close-overlay="invite" aria-label="Back">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+            <h1 id="invite-title" class="overlay-title">Invite and Earn</h1>
+            <div class="overlay-spacer"></div>
+          </header>
+
+          <div class="invite-hero">
+            <div class="invite-comm-grid">
+              <div>
+                <div class="invite-comm-label">Yesterday's team commission</div>
+                <div id="invite-comm-yesterday" class="invite-comm-value tabular-nums">0.00</div>
+              </div>
+              <div>
+                <div class="invite-comm-label">Today's team commission</div>
+                <div id="invite-comm-today" class="invite-comm-value tabular-nums">0.00</div>
+              </div>
+              <div>
+                <div class="invite-comm-label">Total team commission</div>
+                <div id="invite-comm-total" class="invite-comm-value tabular-nums">0.00</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="overlay-body" style="padding-top: 4px;">
+            <div class="invite-team-total">
+              Team: <strong id="invite-total-team" class="tabular-nums">0</strong> (People)
+            </div>
+
+            <div class="invite-action-card">
+              <div class="invite-action-row">
+                <div class="invite-action-text">
+                  <strong>Invitation link:</strong>
+                  <a id="invite-link-text" href="#" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">-</a>
+                </div>
+                <button id="copy-invite-link-btn" type="button" class="invite-action-btn">Copy</button>
+              </div>
+              <div class="invite-action-row">
+                <div class="invite-action-text">
+                  <strong>View QR Code</strong>
+                </div>
+                <button id="view-invite-qr-btn" type="button" class="invite-action-btn">View</button>
+              </div>
+              <div class="invite-action-row">
+                <div class="invite-action-text">
+                  <strong>Invitation code:</strong>
+                  <span id="invite-code-text" class="tabular-nums">-</span>
+                </div>
+                <button id="copy-invite-code-btn" type="button" class="invite-action-btn">Copy</button>
+              </div>
+            </div>
+
+            <div class="invite-levels-grid" role="tablist" aria-label="Team Levels">
+              <button type="button" class="invite-level-tab active" data-invite-level="B" role="tab" aria-selected="true">
+                <span class="invite-level-title tabular-nums">B (<span id="invite-count-b">0</span>)</span>
+                <span class="invite-level-rate tabular-nums">10.00%</span>
+              </button>
+              <button type="button" class="invite-level-tab" data-invite-level="C" role="tab" aria-selected="false">
+                <span class="invite-level-title tabular-nums">C (<span id="invite-count-c">0</span>)</span>
+                <span class="invite-level-rate tabular-nums">2.00%</span>
+              </button>
+              <button type="button" class="invite-level-tab" data-invite-level="D" role="tab" aria-selected="false">
+                <span class="invite-level-title tabular-nums">D (<span id="invite-count-d">0</span>)</span>
+                <span class="invite-level-rate tabular-nums">1.00%</span>
+              </button>
+            </div>
+
+            <div id="invite-members-list" class="invite-members-card">
+              <div class="tx-empty">No Level B members yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Code Modal -->
+      <div id="qr-modal" class="alert-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+        <div class="alert-dialog">
+          <h2 id="qr-modal-title" class="alert-title" style="margin-bottom: 12px;">Invitation QR Code</h2>
+          <div id="qr-code-container" class="qr-box"></div>
+          <p class="alert-message" style="margin-bottom: 16px;">
+            Code: <strong id="qr-code-label" class="tabular-nums" style="color: var(--primary);">-</strong>
+          </p>
+          <button id="qr-close-btn" type="button" class="btn btn-primary btn-full">Close</button>
+        </div>
+      </div>
+
+      <!-- Custom Alert Modal -->
+      <div id="alert-modal" class="alert-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-message">
+        <div class="alert-dialog">
+          <div id="alert-icon" class="alert-icon success"></div>
+          <h2 id="alert-title" class="alert-title">Notice</h2>
+          <p id="alert-message" class="alert-message"></p>
+          <button id="alert-ok-btn" type="button" class="btn btn-primary btn-full">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

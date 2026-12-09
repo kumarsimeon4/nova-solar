@@ -1,0 +1,6 @@
+{
+  "name": "Nova Solar",
+  "description": "Nova Solar clean energy investment platform with VIP packages, Mobile Money wallet recharge, withdrawals, and code redemption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
